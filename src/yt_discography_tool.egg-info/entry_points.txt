@@ -1,0 +1,2 @@
+[console_scripts]
+yt-discography = yt_discography.main:main

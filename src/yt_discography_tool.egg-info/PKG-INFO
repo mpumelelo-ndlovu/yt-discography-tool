@@ -1,0 +1,58 @@
+Metadata-Version: 2.4
+Name: yt-discography-tool
+Version: 0.1.0
+Summary: Discover and download an artist's YouTube discography to MP3.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: yt-dlp>=2024.3.10
+Requires-Dist: ffmpeg-python>=0.2.0
+Requires-Dist: rich>=13.7.0
+Requires-Dist: PyYAML>=6.0.1
+Requires-Dist: google-api-python-client>=2.120.0
+Requires-Dist: google-auth-oauthlib>=1.2.0
+Requires-Dist: mutagen>=1.47.0
+
+# YouTube Discography Fetcher
+
+Python CLI to discover an artist's discography on YouTube (albums, EPs, singles), show what was found, then download audio as MP3. Albums/EPs are grouped into folders and zipped when done.
+
+> **Use responsibly:** Only download/convert content you have rights to. Respect YouTube's Terms of Service and copyright.
+
+## Features
+- Search YouTube via Data API (API key or OAuth) with optional unauthenticated scraping fallback.
+- Classifies results into albums/EPs/singles using title/duration heuristics.
+- Downloads audio with `yt-dlp`, converts to MP3 via ffmpeg, embeds basic metadata.
+- Organizes output per release; zips albums/EPs.
+- Rich CLI tables/progress; YAML config + CLI overrides.
+
+## Quick Start
+```bash
+python -m venv .venv
+source .venv/bin/activate  # or .venv\\Scripts\\activate on Windows
+pip install -e .  # or: pip install -r requirements.txt
+pip install -e .  # or: pip install -r requirements.txt
+
+# example run with an API key
+yt-discography \
+  --artist "Artist Name" \
+  --api-key YOUR_KEY \
+  --output ./downloads \
+  --auto-accept
+
+# with OAuth (first run launches browser consent)
+yt-discography --artist "Artist" --use-oauth --auto-accept
+```
+
+## Config
+- Copy `config.example.yaml` to `config.yaml` and edit, or pass a custom path via `--config`.
+- CLI flags override config values.
+
+## Requirements
+- Python 3.10+
+- `ffmpeg` available on `PATH`
+- `yt-dlp`, `google-api-python-client`, `rich`, `pyyaml`, `mutagen`
+
+## Notes
+- Heuristics are best-effort; review the discovery table before downloading.
+- Playlists and single long-form videos are both supported. Track splitting is not automatic—videos download as-is to MP3.
+- Auth tokens and cookies are stored locally only; keep them secure.

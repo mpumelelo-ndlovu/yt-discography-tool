@@ -1,0 +1,23 @@
+# Copy this to config.yaml and edit as needed.
+artist: "Artist Name"
+channel_id: null
+release_types: ["album", "ep", "single"]
+max_results: 12
+use_api: true
+use_scrape: true
+min_duration_album: 1200     # seconds
+min_duration_ep: 600
+max_duration_single: 600
+
+output:
+  root_dir: "./downloads"
+  bitrate: "192k"
+  zip_albums: true
+  skip_existing: true
+
+auth:
+  api_key: null
+  use_oauth: false
+  oauth_client_secret: "./client_secret.json"
+  oauth_token: "./oauth_token.json"
+  cookies_file: null
