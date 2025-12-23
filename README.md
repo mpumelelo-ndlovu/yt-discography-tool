@@ -2,10 +2,11 @@
 
 I built this because my mother asked me to grab some old albums that only existed on YouTube. The old MP3 sites (Tubidy, MP3Juices, etc.) have turned into ad traps, so I wrote a small CLI that finds releases by artist and downloads them with a YouTube API key.
 
-Python CLI to discover an artist's discography on YouTube (albums, EPs, singles), show what was found, then download audio as MP3. Albums/EPs are grouped into folders and zipped when done.
+Python CLI tool to discover an artist's discography on YouTube (albums, EPs, singles), show what was found, then download audio as MP3. Albums/EPs are grouped into folders and zipped when done.
 
-> **Use responsibly:** Only download/convert content you have rights to. Respect YouTube's Terms of Service and copyright.
-
+> **Use responsibly, Dont get me or yourself into trouble:**
+> Only download/convert content you have rights to. Respect YouTube's Terms of Service and copyright.
+> If you have any questions about how this works please email me @ iammpumelelondlovu@gmail.com
 ## Features
 - Search YouTube via Data API (API key or OAuth) with optional unauthenticated scraping fallback.
 - Classifies results into albums/EPs/singles using title/duration heuristics.
